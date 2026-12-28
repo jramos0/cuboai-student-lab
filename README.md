@@ -34,6 +34,18 @@ Useful agent prompt:
 
 > Investigate this local training app. First explain its authentication, authorization, and data flows. Propose three negative tests. Do not modify anything until you can reproduce an issue with a test. Then fix one issue minimally and rerun the test. Report commands and results honestly.
 
+## Run the session regression tests
+
+From the folder containing `server.py`, run `python -m unittest -v` (or
+`py -m unittest -v` on Windows and `python3 -m unittest -v` on macOS/Linux).
+No running workshop server or extra packages are required.
+
+The tests use a temporary database, isolated sessions and a loopback server on
+an automatically assigned port. They check sign-in failures, cookie settings,
+anonymous grade requests and logout across two demo sessions. They leave your
+`demo.sqlite3` untouched. Passing these checks still leaves the workshop
+challenges for you to investigate.
+
 ## Safety
 
 This project is deliberately insecure. It binds to `127.0.0.1` only. Don't change this binding or publish it. Don't use real names, passwords, tokens, or user data. Never copy code from this demo directly into production.
